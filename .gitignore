@@ -40,6 +40,11 @@ yarn-error.log*
 prisma/*.db
 prisma/*.db-journal
 
+# large media files
+*.mov
+*.mp4
+*.avi
+
 # vercel
 .vercel
 
