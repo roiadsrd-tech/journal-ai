@@ -1,0 +1,32 @@
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(255, 107, 0, 0.2), rgba(255, 193, 7, 0.2));
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    padding: 12px 20px;
+    border-radius: 50px;
+}
+
+.flameWrapper {
+    display: flex;
+}
+
+.flame {
+    color: #ff9800;
+    filter: drop-shadow(0 0 8px rgba(255, 152, 0, 0.6));
+}
+
+.count {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff9800, #ffc107);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+}

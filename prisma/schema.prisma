@@ -1,0 +1,123 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String   @id @default(uuid())
+  name            String?
+  email           String   @unique
+  password        String?  // For credential-based auth if needed
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  timezone        String?
+  locale          String?
+  privacySettings String?  // JSON string
+  
+  responses       Response[]
+  summaries       Summary[]
+  goals           Goal[]
+  habits          Habit[]
+  metricsEvents   MetricsEvent[]
+  relationships   Relationship[]
+  aiLogs          AiLog[]
+}
+
+model Prompt {
+  id        String   @id @default(uuid())
+  text      String
+  category  String
+  required  Boolean  @default(false)
+  responses Response[]
+}
+
+model Response {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  promptId  String
+  prompt    Prompt   @relation(fields: [promptId], references: [id])
+  text      String
+  mood      Int?     // 1-10
+  tags      String?  // JSON string
+  meta      String?  // JSON string
+  createdAt DateTime @default(now())
+}
+
+model Summary {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  periodStart DateTime
+  periodEnd   DateTime
+  type       String   // weekly, monthly, general
+  text       String
+  actions    String?  // JSON string
+  createdAt  DateTime @default(now())
+}
+
+model Goal {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  targetDate  DateTime?
+  progress    Float    @default(0)
+  status      String   // BACKLOG, IN_PROGRESS, COMPLETED, AT_RISK
+  metadata    String?  // JSON string
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Habit {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  frequency   String
+  streak      Int      @default(0)
+  lastDoneAt  DateTime?
+  metadata    String?  // JSON string
+  createdAt   DateTime @default(now())
+}
+
+model MetricsEvent {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  value     Float
+  meta      String?  // JSON string
+  createdAt DateTime @default(now())
+}
+
+model Relationship {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  personName     String
+  relationType   String
+  strength       Int
+  lastContactedAt DateTime?
+  notes          String?
+  createdAt      DateTime @default(now())
+}
+
+model AiLog {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  requestJson  String
+  responseJson String
+  model        String
+  promptHash   String?
+  createdAt    DateTime @default(now())
+}

@@ -1,0 +1,218 @@
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    min-height: 100vh;
+}
+
+.header {
+    margin-bottom: 24px;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+}
+
+/* AI Hero */
+.aiHero {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(41, 121, 255, 0.1));
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.aiHeroHeader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.oneLiner {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    font-style: italic;
+    margin-bottom: 16px;
+    color: white;
+}
+
+.strengthsRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.strengthTag {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.analyzeBtn {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    color: black;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 240, 255, 0.3);
+}
+
+.analyzeBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Stats */
+.statsRow {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.progressCircle {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.circleSvg {
+    width: 100%;
+    height: 100%;
+}
+
+.progressText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Responses Section */
+.responsesSection {
+    margin-top: 24px;
+}
+
+.sectionTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.categoryGroup {
+    margin-bottom: 24px;
+}
+
+.categoryHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--color-primary);
+}
+
+.categoryHeader h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.count {
+    background: rgba(0, 240, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: white;
+}
+
+.responsesList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.responseItem {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.questionText {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 8px;
+}
+
+.answerText {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.lifeDomainsContainer {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    text-align: left;
+}
+
+.domainCard {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.domainTitle {
+    color: var(--color-accent-cyan);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.domainDesc {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+    .lifeDomainsContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

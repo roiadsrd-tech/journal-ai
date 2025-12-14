@@ -1,0 +1,36 @@
+.entriesContainer {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: var(--glass-bg);
+    border: var(--glass-border);
+    border-radius: 16px;
+    backdrop-filter: var(--glass-backdrop);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+}
+
+.entryItem {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--color-text-main);
+}
+
+.entryItem:last-child {
+    border-bottom: none;
+}
+
+.entryDate {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.entryPreview {
+    font-size: 0.95rem;
+    flex: 1;
+    margin-left: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
